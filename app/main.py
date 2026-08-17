@@ -45,6 +45,21 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+@app.get("/")
+async def root():
+    return {
+        "service": "LinkPlease Instagram DM Automation",
+        "status": "online",
+        "version": "1.0.0",
+        "endpoints": {
+            "health": "/health",
+            "stats": "/stats",
+            "rules": "/rules",
+            "webhook": "/webhook",
+            "docs": "/docs"
+        }
+    }
+
 @app.get("/health")
 async def health_check():
     return {"status": "ok"}
